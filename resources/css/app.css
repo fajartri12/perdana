@@ -1,0 +1,261 @@
+@import 'tailwindcss';
+
+@source '../../resources/views/**/*.blade.php';
+
+@theme {
+    /* Tema warna oranye: skala brand dipakai untuk aksi utama, status aktif,
+       dan sorotan. Nuansa oranye tua (brand-700/800) dipakai saat teks putih
+       di atasnya agar kontras tetap lulus AA. */
+    --color-brand-50: #fff7ed;
+    --color-brand-100: #ffedd5;
+    --color-brand-200: #fed7aa;
+    --color-brand-300: #fdba74;
+    --color-brand-400: #fb923c;
+    --color-brand-500: #f97316;
+    --color-brand-600: #ea580c;
+    --color-brand-700: #c2410c;
+    --color-brand-800: #9a3412;
+    --color-brand-900: #7c2d12;
+
+    --color-accent-400: #f4a24a;
+    --color-accent-500: #e8892b;
+    --color-accent-600: #c46f1d;
+
+    --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+    /* Skala spasi naik 20% (0.25rem -> 0.30rem): padding, gap, dan ikon
+       ikut membesar bersama tipografi. */
+    --spacing: 0.3rem;
+}
+
+@layer base {
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before,
+        ::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+@layer components {
+    .card {
+        @apply overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs;
+    }
+    .card-header {
+        @apply flex items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-3 text-[14px] font-semibold text-slate-900;
+    }
+    .card-body {
+        @apply p-3.5;
+    }
+
+    .data-table {
+        @apply w-full border-collapse text-[13px] text-slate-700;
+    }
+    /* Lebar minimum hanya untuk tabel data berkolom banyak: di layar sempit
+       kolom disusutkan dan pengguliran horizontal terjadi di dalam kartu
+       (bukan menimpa seluruh halaman). State kosong (tanpa <thead>) tak ikut. */
+    .data-table:has(thead th) {
+        min-width: 42rem;
+    }
+    .data-table th {
+        @apply border-b border-slate-200 bg-slate-50 px-3 py-2.5 text-center text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500;
+    }
+    .data-table td {
+        @apply border-b border-slate-100 px-3 py-2.5 align-middle;
+    }
+    .data-table tbody tr:last-child td {
+        @apply border-b-0;
+    }
+    .data-table tbody tr:nth-child(even) td {
+        @apply bg-slate-50/60;
+    }
+    .data-table tbody tr.clickable {
+        @apply cursor-pointer transition-colors duration-150;
+    }
+    .data-table tbody tr.clickable:hover td {
+        @apply bg-brand-50/70;
+    }
+    .data-table tbody tr.clickable:focus-visible {
+        @apply outline-2 outline-offset-[-2px] outline-brand-500;
+    }
+    .data-table tfoot td {
+        @apply border-t border-slate-200 bg-slate-50 font-semibold text-slate-900;
+    }
+
+    .btn {
+        @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-[13px] font-medium text-slate-700
+            transition-colors duration-150 hover:bg-slate-50 hover:text-slate-900
+            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500;
+    }
+    .btn-primary {
+        @apply border-brand-700 bg-brand-700 font-semibold text-white hover:border-brand-800 hover:bg-brand-800 hover:text-white;
+    }
+    .btn-danger {
+        @apply border-red-600 bg-red-600 font-semibold text-white hover:bg-red-700 hover:text-white;
+    }
+
+    .input {
+        @apply min-h-10 rounded-lg border border-slate-300 bg-white px-3 py-2 text-[13px] text-slate-900
+            transition-colors duration-150 hover:border-slate-400
+            focus-visible:border-brand-500 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand-500/40;
+    }
+
+    .alert {
+        @apply mb-3 flex flex-col gap-1 rounded-lg border px-3 py-2.5 text-[13px];
+    }
+    .alert-success {
+        @apply border-emerald-200 bg-emerald-50 text-emerald-800;
+    }
+    .alert-danger {
+        @apply border-red-200 bg-red-50 text-red-800;
+    }
+
+    .stat-card {
+        @apply rounded-xl border border-slate-200 bg-white p-4 shadow-xs;
+    }
+    .stat-label {
+        @apply text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500;
+    }
+    .stat-value {
+        @apply mt-1.5 text-[24px] font-semibold leading-none tracking-tight text-slate-900 tabular-nums;
+    }
+    .stat-sub {
+        @apply mt-2 flex flex-wrap items-center gap-1.5 text-[12px] text-slate-500;
+    }
+
+    .chip {
+        @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold;
+    }
+    .chip-success {
+        @apply bg-emerald-50 text-emerald-700;
+    }
+    .chip-warn {
+        @apply bg-amber-50 text-amber-700;
+    }
+    .chip-danger {
+        @apply bg-red-50 text-red-700;
+    }
+    .chip-neutral {
+        @apply bg-slate-100 text-slate-600;
+    }
+    .chip-info {
+        @apply bg-sky-50 text-sky-700;
+    }
+}
+
+@layer base {
+    /* Nota cetak detail transaksi: format nota lama (print.php),
+       disembunyikan di layar dan hanya tampil saat print (A4). */
+    .print-nota {
+        display: none;
+        font-family: Tahoma, 'Segoe UI', Arial, sans-serif;
+        font-size: 14px;
+        line-height: 1.4;
+        color: #000;
+        background: #fff;
+    }
+
+    .print-nota table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    /* Blok info nota: tanpa border, seperti nota lama. */
+    .print-nota .pn-info {
+        margin-bottom: 10px;
+    }
+    .print-nota .pn-info td {
+        padding: 1px 6px;
+        vertical-align: top;
+    }
+    .print-nota .pn-no {
+        text-align: right;
+        white-space: nowrap;
+        font-weight: 700;
+    }
+
+    /* Tabel item dengan garis putus-putus khas nota lama. */
+    .print-nota .pn-items th {
+        border-top: 1px dashed #000;
+        border-left: 1px dashed #000;
+        padding: 4px 6px;
+        text-align: left;
+        font-weight: 700;
+        background: #fff;
+    }
+    .print-nota .pn-items th.pn-last {
+        border-right: 1px dashed #000;
+    }
+    .print-nota .pn-items td {
+        border-left: 1px dashed #000;
+        padding: 4px 6px;
+        vertical-align: top;
+    }
+    .print-nota .pn-items td.pn-last {
+        border-right: 1px dashed #000;
+    }
+    .print-nota .pn-num {
+        text-align: right;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
+    .print-nota .pn-bold {
+        font-weight: 700;
+    }
+    .print-nota .pn-sep td {
+        border-left: 0;
+        border-bottom: 2px solid #000;
+        height: 2px;
+        padding: 0;
+    }
+    .print-nota .pn-total td {
+        border-top: 1px dashed #000;
+    }
+
+    /* Tanda tangan bawah nota. */
+    .print-nota .pn-sign {
+        margin-top: 18px;
+    }
+    .print-nota .pn-sign td {
+        width: 50%;
+        text-align: center;
+        vertical-align: top;
+        padding: 6px;
+        font-weight: 700;
+    }
+    .print-nota .pn-sign .pn-sign-garis {
+        margin-top: 44px;
+    }
+    .print-nota .pn-sign .pn-sign-nama {
+        margin-top: 8px;
+    }
+
+    @media print {
+        @page {
+            size: A4 portrait;
+            margin: 12mm;
+        }
+
+        body {
+            background: #fff !important;
+        }
+
+        header,
+        footer,
+        #app-sidebar,
+        .alert {
+            display: none !important;
+        }
+
+        .no-print {
+            display: none !important;
+        }
+
+        .print-nota {
+            display: block;
+        }
+    }
+}
