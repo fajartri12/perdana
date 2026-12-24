@@ -7,56 +7,69 @@
     @vite(['resources/css/app.css'])
 </head>
 <body class="min-h-full bg-gradient-to-br from-orange-50 via-orange-100 to-orange-200 font-sans text-[12px] text-slate-700 antialiased">
-    {{-- Latar gelap di belakang drawer (khusus mobile) --}}
+    {{-- Latar gelap di belakang drawer (khusus layar kecil) --}}
     <div id="sidebar-backdrop" aria-hidden="true"
-        class="fixed inset-0 z-30 hidden bg-slate-900/50 lg:hidden"
+        class="fixed inset-0 z-30 hidden bg-slate-900/40 md:hidden"
         onclick="tutupSidebar()"></div>
 
-    <div class="mx-auto flex w-full max-w-[1600px] flex-col items-start gap-3 p-3 lg:flex-row lg:gap-5 lg:p-5">
-        {{-- Mobile: tombol Menu untuk membuka drawer --}}
-        <div class="w-full lg:hidden">
-            <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="app-sidebar"
-                onclick="bukaSidebar()"
-                class="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-900 px-4 py-2.5 text-[14px] font-semibold text-white shadow-sm transition-colors duration-150 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400">
-                <x-icon name="menu" class="h-5 w-5 text-brand-300" />
-                Menu
-            </button>
-        </div>
+    {{-- Kerangka: sidebar penuh di kiri (layar >= md), kolom konten sisanya. --}}
+    <div class="md:flex md:h-screen md:overflow-hidden">
 
-        {{-- Drawer sidebar: off-canvas di mobile, sticky di desktop --}}
+        {{-- Sidebar: full-height di layar md+, drawer off-canvas di layar kecil. --}}
         <aside id="app-sidebar" aria-label="Menu samping"
-            class="fixed top-0 bottom-0 left-0 z-40 w-72 max-w-[85vw] -translate-x-full overflow-y-auto bg-slate-950 p-2 shadow-xl transition-transform duration-200 ease-out lg:sticky lg:top-[72px] lg:bottom-auto lg:left-auto lg:z-auto lg:w-60 lg:max-w-none lg:max-h-[calc(100vh-88px)] lg:translate-x-0 lg:overflow-y-auto lg:bg-transparent lg:p-0 lg:shadow-none">
-            <div class="mb-1 flex items-center justify-between px-1 lg:hidden">
-                <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-400">Menu</span>
-                <button type="button" onclick="tutupSidebar()" aria-label="Tutup menu"
-                    class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-slate-400 transition-colors duration-150 hover:bg-slate-800 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400">
-                    <x-icon name="x" class="h-5 w-5" />
-                </button>
-            </div>
+            class="fixed top-0 bottom-0 left-0 z-40 flex w-72 max-w-[85vw] -translate-x-full flex-col overflow-y-auto bg-white shadow-2xl transition-transform duration-200 ease-out
+                   md:static md:z-auto md:h-screen md:shrink-0 md:translate-x-0 md:border-r md:border-white/70 md:bg-white/70 md:shadow-none md:backdrop-blur-xl">
             <x-sidebar />
         </aside>
 
-        <main id="main-content" class="min-w-0 w-full flex-1">
-            @if(session('success'))
-                <div class="alert alert-success" role="status">{{ session('success') }}</div>
-            @endif
+        {{-- Kolom konten: scroll sendiri, sidebar tetap penuh di sebelahnya. --}}
+        <div class="flex min-w-0 flex-1 flex-col md:h-screen md:overflow-y-auto">
 
-            @if($errors->any())
-                <div class="alert alert-danger" role="alert">
-                    @foreach($errors->all() as $err)
-                        <div>{{ $err }}</div>
-                    @endforeach
+            {{-- Layar kecil: bilah atas kaca berisi brand dan tombol buka menu --}}
+            <div class="w-full px-3 pt-3 md:hidden">
+                <div class="flex items-center justify-between gap-3 rounded-2xl border border-white/60 bg-white/55 px-3 py-2 shadow-lg shadow-slate-900/5 backdrop-blur-xl">
+                    <a href="{{ route('penjualan.index') }}"
+                        class="flex items-center gap-2.5 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
+                        <span aria-hidden="true"
+                            class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 via-brand-600 to-brand-700 text-sm font-bold text-white shadow-md shadow-brand-600/30">P</span>
+                        <span class="leading-tight">
+                            <span class="block text-[15px] font-semibold tracking-tight text-slate-900">Perdana</span>
+                            <span class="block text-[10px] uppercase tracking-[0.16em] text-slate-600">Sistem Penjualan</span>
+                        </span>
+                    </a>
+                    <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="app-sidebar" onclick="bukaSidebar()"
+                        class="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-3.5 text-[13px] font-semibold text-slate-700 transition-colors duration-150 hover:bg-white hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
+                        <x-icon name="menu" class="h-5 w-5 text-brand-600" />
+                        Menu
+                    </button>
                 </div>
-            @endif
+            </div>
 
-            @yield('content')
-        </main>
+            {{-- Konten utama --}}
+            <div class="mx-auto w-full max-w-[1600px] flex-1 px-3 pb-4 pt-3 md:px-5 md:pb-3 md:pt-5">
+                <main id="main-content" class="min-w-0 w-full">
+                    @if(session('success'))
+                        <div class="alert alert-success" role="status">{{ session('success') }}</div>
+                    @endif
+
+                    @if($errors->any())
+                        <div class="alert alert-danger" role="alert">
+                            @foreach($errors->all() as $err)
+                                <div>{{ $err }}</div>
+                            @endforeach
+                        </div>
+                    @endif
+
+                    @yield('content')
+                </main>
+            </div>
+
+            <footer class="mx-auto flex w-full max-w-[1600px] items-center justify-between px-3 pb-4 text-[11px] text-slate-500 md:px-5">
+                <span>Perdana · Sistem Penjualan</span>
+                <span>Laravel + Tailwind</span>
+            </footer>
+        </div>
     </div>
-
-    <footer class="mx-auto flex w-full max-w-[1600px] items-center justify-between px-3 pb-4 text-[11px] text-slate-400 lg:px-5">
-        <span>Perdana — Sistem Penjualan</span>
-        <span>Laravel + Tailwind</span>
-    </footer>
 
     @yield('scripts')
 
@@ -88,6 +101,23 @@
             btn?.focus();
         }
 
+        // Ciutkan/lebarkan sidebar di desktop. Sidebar dibuka ulang selalu
+        // dalam keadaan penuh: state ciut tidak disimpan, jadi tidak bisa
+        // "nyangkut" sempit dari sesi sebelumnya. Tombolnya tetap berfungsi.
+        const aside = document.getElementById('app-sidebar');
+        const collapseBtn = document.getElementById('sidebar-collapse');
+
+        function setCollapsed(collapsed) {
+            if (!aside) return;
+            aside.classList.toggle('is-collapsed', collapsed);
+            collapseBtn?.setAttribute('aria-expanded', String(!collapsed));
+            collapseBtn?.setAttribute('aria-label', collapsed ? 'Lebarkan menu' : 'Ciutkan menu');
+        }
+
+        collapseBtn?.addEventListener('click', () => {
+            setCollapsed(!aside.classList.contains('is-collapsed'));
+        });
+
         // Tutup dengan tombol Escape.
         document.addEventListener('keydown', function (e) {
             const backdrop = document.getElementById('sidebar-backdrop');
@@ -96,9 +126,9 @@
             }
         });
 
-        // Reset saat layar melebar ke desktop (>= lg).
+        // Reset saat layar melebar ke md (>=).
         window.addEventListener('resize', function () {
-            if (window.innerWidth >= 1024) {
+            if (window.innerWidth >= 768) {
                 document.body.style.overflow = '';
                 document.getElementById('sidebar-backdrop')?.classList.add('hidden');
                 document.getElementById('app-sidebar')?.classList.add('-translate-x-full');

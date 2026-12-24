@@ -96,6 +96,9 @@
         @case('check')
             <path d="m5 12.5 4.5 4.5L19 7" />
             @break
+        @case('arrow-right')
+            <path d="M5 12h14M13 6l6 6-6 6" />
+            @break
         @case('arrow-up-right')
             <path d="M7 17 17 7M9 7h8v8" />
             @break
@@ -106,6 +109,19 @@
             @break
         @case('chevron-down')
             <path d="m6 9 6 6 6-6" />
+            @break
+        @case('chevron-left')
+            <path d="m15 6-6 6 6 6" />
+            @break
+        @case('panel-open')
+            {{-- Tata letak dua kolom: sidebar lebar + konten (state terbuka). --}}
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="M9.5 4v16" />
+            @break
+        @case('panel-close')
+            {{-- Tata letak dua kolom: sidebar sempit (state ciut). --}}
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="M6 4v16" />
             @break
         @case('x')
             <path d="M6 6l12 12M18 6 6 18" />

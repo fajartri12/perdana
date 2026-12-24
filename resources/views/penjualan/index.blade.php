@@ -17,10 +17,10 @@
     {{-- Judul halaman + nota berjalan --}}
     <div class="flex flex-wrap items-end justify-between gap-3">
         <div class="min-w-0">
-            <h1 class="text-lg font-semibold tracking-tight text-slate-900">
+            <h1 class="text-xl font-semibold tracking-tight text-slate-900">
                 {{ $isPartai ? 'Penjualan Partai' : 'Penjualan' }}
             </h1>
-            <p class="mt-0.5 text-[13px] text-slate-500">
+            <p class="mt-0.5 text-[12.5px] text-slate-500">
                 {{ $isPartai
                     ? 'Penjualan tunai / grosir. Harga grosir otomatis dipakai mulai qty 5.'
                     : 'Transaksi credit atau cash untuk member.' }}
@@ -172,11 +172,23 @@
             </div>
 
             @if(! $items->isEmpty())
-                <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-4 py-3">
-                    <span class="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">Total {{ $jumlahItem }} item</span>
-                    <span class="text-xl font-semibold tracking-tight text-slate-900 tabular-nums">
-                        Rp {{ \App\Support\Angka::rupiah($total) }}
-                    </span>
+                <div class="border-t border-slate-200 bg-slate-50/80 px-4 py-3">
+                    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+                        <div class="flex flex-wrap items-end gap-x-6 gap-y-2">
+                            <div>
+                                <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">Item</p>
+                                <p class="mt-0.5 text-lg font-semibold leading-none tracking-tight text-slate-900 tabular-nums">{{ $jumlahItem }}</p>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">Total Qty</p>
+                                <p class="mt-0.5 text-lg font-semibold leading-none tracking-tight text-slate-900 tabular-nums">{{ \App\Support\Angka::rupiah($jumlahQty) }}</p>
+                            </div>
+                        </div>
+                        <div class="text-left sm:text-right">
+                            <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">Total</p>
+                            <p class="mt-0.5 text-2xl font-semibold leading-none tracking-tight text-slate-900 tabular-nums">Rp {{ \App\Support\Angka::rupiah($total) }}</p>
+                        </div>
+                    </div>
                 </div>
             @endif
         </section>

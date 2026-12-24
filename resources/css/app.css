@@ -144,6 +144,88 @@
     .chip-info {
         @apply bg-sky-50 text-sky-700;
     }
+
+}
+
+/* Sidebar desktop: lebar tetap dan mode ciut (ikon saja). Aturan ini sengaja
+   ditulis di luar @layer components (unlayered) supaya menang atas kelas
+   utility seperti w-72: CSS tanpa layer mengalahkan semua cascade layer, jadi
+   width 15rem/5rem benar-benar berlaku. Label disembunyikan lewat teknik
+   sr-only agar tetap tervoce namun tidak memotong teks saat transisi. Hanya
+   berlaku >= 768px; drawer mobile selalu tampil penuh di sebelah kiri. Transisi
+   width membuat kolom konten mengikuti perubahan lebar secara halus. */
+#app-sidebar {
+    /* Scrollbar tipis dan halus: tetap terlihat saat konten melebihi tinggi
+       layar, tanpa mengganggu kerapian panel. Warna slate mengikuti aksen
+       netral sidebar. */
+    scrollbar-width: thin; /* Firefox */
+    scrollbar-color: rgb(148 163 184 / 0.55) transparent; /* Firefox: thumb + track */
+}
+#app-sidebar::-webkit-scrollbar {
+    width: 6px; /* Chromium/Safari */
+}
+#app-sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+#app-sidebar::-webkit-scrollbar-thumb {
+    background-color: rgb(148 163 184 / 0.55);
+    border-radius: 9999px;
+}
+#app-sidebar::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(148 163 184 / 0.8);
+}
+@media (min-width: 768px) {
+    #app-sidebar {
+        width: 15rem;
+        transition: width 200ms ease-out;
+    }
+    #app-sidebar.is-collapsed {
+        width: 5rem;
+    }
+    .is-collapsed .sidebar-brand-text,
+    .is-collapsed .sidebar-user-meta,
+    .is-collapsed .nav-group-label {
+        display: none;
+    }
+    /* Saat ciut, brand disembunyikan agar baris atas cukup memuat
+       tombol lebarkan; logo tidak perlu tampil di rail ikon. */
+    .is-collapsed .sidebar-brand {
+        display: none;
+    }
+    .is-collapsed .sidebar-header {
+        justify-content: center;
+    }
+    .is-collapsed .nav-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+    .is-collapsed .nav-row {
+        justify-content: center;
+        padding-inline: 0;
+    }
+    .is-collapsed .sidebar-user {
+        /* Rail ikon hanya selebar 5rem: avatar dan tombol keluar tidak
+           muat berdampingan, jadi ditumpuk vertikal dan tetap di tengah. */
+        flex-direction: column;
+        gap: 0.5rem;
+        justify-content: center;
+        padding-inline: 0;
+    }
+    /* Ikon tombol menggambarkan keadaan sidebar saat ini: panel lebar
+       saat terbuka, panel sempit saat ciut. Bukan panah. */
+    .is-collapsed #icon-panel-close {
+        display: block;
+    }
+    .is-collapsed #icon-panel-open {
+        display: none;
+    }
 }
 
 @layer base {
