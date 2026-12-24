@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Rules\Turnstile;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -22,9 +23,17 @@ class AuthController extends Controller
 
     public function authenticate(Request $request): RedirectResponse
     {
-        $request->validate([
+        $rules = [
             'username' => ['required', 'string'],
             'password' => ['required', 'string'],
+        ];
+
+        if (config('services.turnstile.enabled')) {
+            $rules['cf-turnstile-response'] = ['required', new Turnstile];
+        }
+
+        $request->validate($rules, [
+            'cf-turnstile-response.required' => 'Verifikasi keamanan belum diselesaikan. Silakan centang kotak Turnstile.',
         ]);
 
         $password = (string) $request->input('password');

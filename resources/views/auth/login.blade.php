@@ -81,6 +81,17 @@
                     </div>
                 </div>
 
+                @php($turnstile = config('services.turnstile.enabled') ? config('services.turnstile.site_key') : '')
+
+                @if($turnstile)
+                <div>
+                    <div class="cf-turnstile" data-sitekey="{{ $turnstile }}" data-theme="light"></div>
+                    @error('cf-turnstile-response')
+                        <p class="mt-1.5 text-[13px] text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+                @endif
+
                 <button type="submit" class="btn btn-primary h-12 w-full text-sm">
                     <x-icon name="arrow-right" class="h-4 w-4" />
                     Masuk
@@ -92,6 +103,10 @@
             </p>
         </main>
     </div>
+
+    @if(config('services.turnstile.enabled') && config('services.turnstile.site_key'))
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    @endif
 
     <script>
         // Toggle tampil/sembunyi password.

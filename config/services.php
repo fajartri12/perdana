@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+    // Cloudflare Turnstile (anti-bot).
+    // Aktif hanya bila TURNSTILE_ENABLED=true dan secret key terisi.
+    'turnstile' => [
+        'enabled' => (bool) env('TURNSTILE_ENABLED', false),
+        'site_key' => env('TURNSTILE_SITE_KEY'),
+        'secret_key' => env('TURNSTILE_SECRET_KEY'),
+    ],
+
 ];
